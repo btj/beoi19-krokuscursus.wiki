@@ -4,5 +4,5 @@
 
 - Dag 2:
   - [[Sorteren]] in Python
-  - [[Aan de slag met C++]]
-  - [[Sorteren in C++]]
+  - [[Aan de slag met Cplusplus]]
+  - [[Sorteren in Cplusplus]]
