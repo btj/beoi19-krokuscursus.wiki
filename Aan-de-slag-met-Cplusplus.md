@@ -115,3 +115,21 @@ int main()
 	return 0;
 }
 ```
+We hadden de `for`-lus ook op de volgende alternatieve manieren kunnen schrijven:
+```c++
+int i = 0;
+while (i < count) {
+    cout << first[i] << " ";
+    i++;
+}
+```
+of
+```c++
+int i = 0;
+while (true) {
+    if (!(i < count)) break;
+    cout << first[i] << " ";
+    i++;
+}
+```
+Merk op dat blokken in C++ aangeduid worden door middel van accolades, in plaats van door middel van inspringing zoals in Python.
