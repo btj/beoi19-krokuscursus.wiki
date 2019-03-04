@@ -133,3 +133,21 @@ while (true) {
 }
 ```
 Merk op dat blokken in C++ aangeduid worden door middel van accolades, in plaats van door middel van inspringing zoals in Python.
+
+Het volgende programma drukt de elementen van de voorbeeldvector af die ofwel negatief zijn, ofwel tussen vijf (inbegrepen) en tien (inbegrepen) liggen.
+```c++
+int main() {
+    vector<int> xs = { 10, -9, 7, 2 };
+    bool first = true;
+    for (int i = 0; i < xs.size(); i++) {
+        if (xs[i] < 0 || 5 <= xs[i] && xs[i] <= 10) {
+            if (first)
+                first = false;
+            else
+                cout << " ";
+            cout << xs[i];
+        }
+    }
+    return 0;
+}
+```
