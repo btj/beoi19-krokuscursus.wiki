@@ -1,5 +1,7 @@
 # Sorteren in Cplusplus
 
+Schrijf, voor elke functie die we vragen, ook een hoofdprogramma dat deze functie grondig uittest.
+
 ## Insertion sort
 
 **Oefening.** Schrijf een functie
