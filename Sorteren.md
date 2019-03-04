@@ -1,3 +1,28 @@
+# Machten van twee
+
+We noteren "A tot de macht B" als A^B. We noemen dit *machtsverheffing*.
+
+We definiëren machtsverheffing als volgt:
+- A^0 is gelijk aan 1.
+- A^(K + 1) is gelijk aan A * A^K.
+
+Bijvoorbeeld:
+- 2^0 = 1
+- 2^1 = 2*1 = 2
+- 2^2 = 2*2 = 4
+- 2^3 = 2*4 = 8
+- 2^4 = 2*8 = 16
+- 2^5 = 2*16 = 32
+- 2^6 = 2*32 = 64
+- 2^7 = 2*64 = 128
+- 2^8 = 2*128 = 256
+
+**Oefening.** Definieer een functie `macht(x, y)` die `x` tot de macht `y` uitrekent.
+
+**Hints:**
+- Maak onderscheid tussen het geval `y == 0` en het geval `y > 0`.
+- De functie zal zichzelf recursief moeten oproepen.
+
 # Binair zoeken
 
 **Oefening.** Definieer een Python-functie `zoek(x, xs)` die, gegeven een getal `x` en een gesorteerde lijst `xs`, de index `i` teruggeeft waarvoor geldt dat alle elementen van `xs` op indices kleiner dan `i` kleiner zijn dan `x`, en alle elementen van `xs` op indices niet kleiner dan `i` niet kleiner zijn dan `x`. De resultaatwaarde mag gelijk zijn aan het aantal elementen van `xs` (ook al is dit geen geldige index).
