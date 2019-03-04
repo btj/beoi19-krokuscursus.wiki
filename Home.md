@@ -3,7 +3,7 @@
 - Dag 1: Inleiding tot Python met [CS Circles](https://cscircles.cemc.uwaterloo.ca/nl/)
 
 - Dag 2:
-  - Gebruik in de PC-klassen, om je Python-programma's te testen, het programma Python 3.4 IDLE. (Tik `python` in het Windows-startmenu.) Via `File > New file` krijg je een editor-venster waarin je je programma kunt intikken en uittesten.
+  - Gebruik in de PC-klassen, om je Python-programma's te testen, het programma Python 3.4 IDLE. (Tik `python` in het Windows-startmenu.) Via `File > New file` krijg je een editor-venster waarin je je programma kunt intikken en uittesten. (Zie voor dit laatste het menu `Run` van het editor-venster.) Voordat je je programma kunt uitvoeren moet je het opslaan; doe dit bv. op de Desktop.
   - [[Sorteren]] in Python
   - [[Aan de slag met Cplusplus]]
   - [[Sorteren in Cplusplus]]
