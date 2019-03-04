@@ -19,3 +19,29 @@ zodanig dat na afloop van deze functie, de lijst op adressen `p`,...,`p+n-1` een
 ## Merge sort
 
 **Oefening.** Schrijf een functie
+```c++
+void merge(int *p, int *q, int m, int n)
+```
+zodanig dat, als bij oproep van de functie de lijst op adressen `p`,...,`p+m-1` en de lijst op adressen `p+m`,...,`p+m+n-1` gesorteerd zijn, na afloop van de functie de lijst op adressen `q`,...,`q+m+n-1` gesorteerd is en alle elementen bevat van beide bovengenoemde lijsten, en even dikwijls.
+
+**Oefening.** Schrijf een functie
+```c++
+void merge_sort(int *p, int *q, int n)
+```
+zodanig dat na afloop van de functie de lijst op adressen `p`,...,`p+n` een gesorteerde versie is van de lijst op dezelfde adressen bij oproep van de functie. De geheugenlocaties op adressen `q`,...,`q+n` mogen gebruikt worden als werkgeheugen. Gebruik hierbij de functie `merge`.
+
+## Quicksort
+
+Schrijf een functie
+```c++
+int partition(int *p, int n)
+```
+die een getal `i` teruggeeft zodanig dat, aangenomen dat de adressen `p`,...,`p+n` bij oproep van de functie de lijst L bevatten, na afloop van de functie, de lijst op adressen `p`,...,`p+i-1` de elementen van L bevat die kleiner zijn dan het laatste element van L, en de lijst op adressen `p+i`,...,`p+n-1` de elementen van L bevat die niet kleiner zijn dan het laatste element van L.
+
+**Hint:** vind de kleinste index `j` zodat L[j] groter is dan het laatste element van L, en de grootste index `k` zodat L[k] kleiner is dan het laatste element van L.
+
+Schrijf een functie
+```c++
+void quicksort(int *p, int n)
+```
+zodanig dat na afloop van de functie, de lijst op adressen `p`,...,`p+n-1` een gesorteerde versie is van de lijst op dezelfde adressen bij oproep van de functie. Gebruik de functie `partition`.
