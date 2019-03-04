@@ -71,3 +71,47 @@ Dit programma genereert de volgende uitvoer:
 0
 ```
 De *methode* `push_back` voegt een element toe aan het einde van de lijst. De methode `clear` maakt de lijst leeg.
+
+## Pointers en lussen
+
+Het programma hieronder illustreert de volgende C++-concepten:
+- Je kan een *pointer* naar het element op index `i` van een vector `xs` krijgen door te schrijven `&xs[i]`. De variabele `pfirst` bevat dus een pointer naar het eerste element van de vector, oftewel het adres van het eerste element van de vector.
+- Gegeven het adres `p` van een geheugenlocatie waar een getal opgeslagen is, kan je het getal zelf opvragen met `*p`.
+- Je kan een nieuwe waarde `w` opslaan op een geheugenlocatie gegeven door adres `p` door te schrijven `*p = w`.
+- Als de pointer `p` wijst naar het element op index `i` in een vector, kan je een pointer afleiden naar het element op index `i + j` door te schrijven `p + j`.
+
+```c++
+int main()
+{
+	vector<int> xs = { 10, 20, 30, 40 };
+	int *pfirst = &xs[0];
+	cout << *pfirst << endl; // prints 10
+	int *psecond = pfirst + 1;
+	cout << *psecond << endl; // prints 20
+	cout << *(pfirst + 3) << endl; // prints 40
+
+	*(pfirst + 2) = *(pfirst + 2) + 1; // replaces 30 by 31
+
+	cout << *(pfirst + 2) << endl; // prints 31
+
+	return 0;
+}
+```
+
+Dit programma drukt verschillende sublijsten van de voorbeeldlijst af:
+```c++
+void print_sublist(int *first, int count) {
+	for (int i = 0; i < count; i++)
+		cout << first[i] << " ";
+	cout << endl;
+}
+
+int main()
+{
+	vector<int> xs = { 10, 20, 30, 40 };
+	print_sublist(&xs[1], 2); // print xs[1:3]
+	print_sublist(&xs[0], 3); // print xs[0:3]
+	print_sublist(&xs[3], 1); // print xs[3:4]
+	return 0;
+}
+```
