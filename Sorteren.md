@@ -33,6 +33,8 @@ Er zijn verschillende aanpakken of *algoritmes* die je kunt volgen om een lijst 
 
 ## Merge sort
 
+**Oefening.** Schrijf een functie `splits(xs)` die, gegeven een ongesorteerde lijst `xs`, een tuple teruggeeft met twee ongesorteerde lijsten die samen alle elementen van `xs` bevatten (en even dikwijls), en die allebei ongeveer even lang zijn.
+
 **Oefening.** Schrijf een functie `merge(xs, ys)` die, gegeven twee gesorteerde lijsten `xs` en `ys`, een gesorteerde lijst teruggeeft met daarin alle elementen van `xs` en `ys`.
 
 Bijvoorbeeld:
@@ -48,8 +50,20 @@ moet afdrukken
 [1,2,3,4,5,6,7,8]
 ```
 
-**Oefening.** Gebruik de functie `merge` om een functie `mergeSort(xs)` te definiëren die, gegeven een ongesorteerde lijst `xs`, een gesorteerde versie van deze lijst teruggeeft.
+**Oefening.** Gebruik de functies `splits` en `merge` om een functie `mergeSort(xs)` te definiëren die, gegeven een ongesorteerde lijst `xs`, een gesorteerde versie van deze lijst teruggeeft.
 
 **Hints:**
 - Maak onderscheid tussen een lijst met minder dan twee elementen, en een lijst met twee of meer elementen.
 - `mergeSort` zal zichzelf recursief moeten oproepen.
+
+**Oefening.** Hoeveel uitvoeringsstappen zal `mergeSort` in het slechtste geval nodig hebben om een lijst van lengte 2^*N* (twee tot de macht *N*) te sorteren? Wat is het verloop van het aantal uitvoeringsstappen als functie van *N*?
+
+## Quicksort
+
+**Oefening.** Schrijf een functie `splitsOp(x, xs)` die, gegeven een getal `x` en een lijst `xs`, een tuple `(ys, zs)` met twee lijsten teruggeeft waarbij `ys` de elementen van `xs` zijn die kleiner zijn dan `x`, en `zs` de elementen van `xs` zijn die groter zijn dan `xs`.
+
+**Oefening.** Schrijf met behulp van de functie `splitsOp` een functie `quicksort(xs)` die de gesorteerde versie van een gegeven lijst teruggeeft.
+
+**Hints:**
+- Maak onderscheid tussen een lijst van minder dan twee elementen en een lijst van twee of meer elementen.
+- De functie `quicksort` zal zichzelf recursief op moeten roepen.
