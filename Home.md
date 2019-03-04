@@ -2,4 +2,7 @@
 
 - Dag 1: Inleiding tot Python met [CS Circles](https://cscircles.cemc.uwaterloo.ca/nl/)
 
-- Dag 2: [[Sorteren]]
+- Dag 2:
+  - [[Sorteren]] in Python
+  - [[Aan de slag met C++]]
+  - [[Sorteren in C++]]
