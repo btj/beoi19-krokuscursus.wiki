@@ -1,3 +1,15 @@
+# Binair zoeken
+
+**Oefening.** Definieer een Python-functie `zoek(x, xs)` die, gegeven een getal `x` en een gesorteerde lijst `xs`, de index `i` teruggeeft waarvoor geldt dat alle elementen van `xs` op indices kleiner dan `i` kleiner zijn dan `x`, en alle elementen van `xs` op indices niet kleiner dan `i` niet kleiner zijn dan `x`. De resultaatwaarde mag gelijk zijn aan het aantal elementen van `xs` (ook al is dit geen geldige index).
+
+Wat is het aantal uitvoeringsstappen dat jouw versie van `zoek` in het slechtste geval nodig heeft om een getal te zoeken in een lijst van lengte 2^*N* (twee tot de macht *N*)? Is het aantal uitvoeringsstappen een lineaire functie van *N*? (Dat betekent dat je ze kan schrijven als A*N + B.) Of een exponentiële? (Dat betekent min of meer dat ze een term van de vorm A^N bevat, met A groter dan één.)
+
+Stel: we hebben een functie f(N) = g(2^N), en f is lineair. Dan noemen we g een *logaritmische functie*. Dit is een zeer langzaam stijgende functie. Als het aantal uitvoeringsstappen van een algoritme logaritmisch is in de grootte van de invoer, dan is dit een zeer efficiënt algoritme. Zo'n algoritme heeft dus slechts ongeveer twee keer zoveel uitvoeringsstappen nodig voor een invoer van grootte 256 (= 2^8) als voor een invoer van grootte 16 (= 2^4).
+
+Als jouw `zoek`-functie eenvoudigweg de gegeven lijst doorloopt, dan heeft ze in het slechtste geval een aantal uitvoeringsstappen nodig dat je kan schrijven als A*2^N, voor een lijst met lengte 2^N. Dat is dus een exponentieel aantal uitvoeringsstappen in N (en een lineair aantal in 2^N, de lengte van de lijst).
+
+**Oefening.** Er bestaat een logaritmische versie van `zoek`. Die heeft in het slechtste geval dus slechts ongeveer twee keer zoveel uitvoeringsstappen nodig om een element te zoeken in een lijst van lengte 256 (= 2^8) als in een lijst van lengte 16 (= 2^4). Zoek deze versie.
+
 # Sorteren: het idee
 
 **Oefening.** Definieer een Python-functie `sorteer` die een lijst van getallen als argument neemt, en deze getallen sorteert van klein naar groot.
