@@ -64,6 +64,17 @@ Er zijn verschillende aanpakken of *algoritmes* die je kunt volgen om een lijst 
 
 **Oefening.** Definieer een functie `insert(x, xs)` die een gegeven getal `x` invoegt in een gesorteerde lijst `xs`, zodanig dat de lijst gesorteerd blijft. Gebruik hiervoor de notatie `xs[i:i] = [x]` om het element `x` in te voegen op positie `i`.
 
+Bijvoorbeeld,
+```python
+xs = [3,6,9]
+insert(7, xs)
+print(xs)
+```
+moet afdrukken
+```
+[3, 6, 7, 9]
+```
+
 **Oefening.** Gebruik de functie `insert` om een functie `insertionSorted(ys)` te definiëren die, gegeven een ongesorteerde lijst `ys`, een gesorteerde versie van deze lijst teruggeeft als resultaatwaarde.
 
 **Oefening.** Gebruik de functie `insertionSorted` om een functie `insertionSort(zs)` te definiëren die, gegeven een ongesorteerde lijst `zs`, deze lijst sorteert, en niets teruggeeft als resultaatwaarde.
