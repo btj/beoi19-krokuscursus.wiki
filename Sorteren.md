@@ -35,6 +35,8 @@ Als jouw `zoek`-functie eenvoudigweg de gegeven lijst doorloopt, dan heeft ze in
 
 **Oefening.** Er bestaat een logaritmische versie van `zoek`. Die heeft in het slechtste geval dus slechts ongeveer twee keer zoveel uitvoeringsstappen nodig om een element te zoeken in een lijst van lengte 256 (= 2^8) als in een lijst van lengte 16 (= 2^4). Zoek deze versie.
 
+Meet de performantie van je algoritmes. Zie [[Performantie meten in Python]].
+
 # Sorteren: het idee
 
 **Oefening.** Definieer een Python-functie `sorteer` die een lijst van getallen als argument neemt, en deze getallen sorteert van klein naar groot.
