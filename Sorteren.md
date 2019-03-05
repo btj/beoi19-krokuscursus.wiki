@@ -1,3 +1,5 @@
+**Opmerking:** Gebruik de [Python Visualiser](https://cscircles.cemc.uwaterloo.ca/visualize) om de uitvoering van je programma te visualiseren.
+
 **Belangrijk:** Schrijf, voor elke functie die we vragen, ook een hoofdprogramma dat deze functie grondig uittest.
 
 # Machten van twee
