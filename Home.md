@@ -8,3 +8,5 @@
     - [[Aan de slag met Cplusplus]]
     - [[Sorteren in Cplusplus]]
 3. Datastructuren: enkel en dubbel gelinkte lijsten, hashtabellen, binaire zoekbomen
+    - [[Klassen in Python en Cplusplus]]
+    - [[Datastructuren]]
