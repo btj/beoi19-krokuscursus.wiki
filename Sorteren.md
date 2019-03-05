@@ -1,3 +1,5 @@
+**Belangrijk:** Schrijf, voor elke functie die we vragen, ook een hoofdprogramma dat deze functie grondig uittest.
+
 # Machten van twee
 
 We noteren "A tot de macht B" als A^B. We noemen dit *machtsverheffing*.
