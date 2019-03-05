@@ -1,4 +1,4 @@
-**Opmerking:** Gebruik de [Python Visualiser](https://cscircles.cemc.uwaterloo.ca/visualize) om de uitvoering van je programma te visualiseren.
+**Opmerking:** Gebruik de [Python Visualiser](https://cscircles.cemc.uwaterloo.ca/visualize) om de uitvoering van je programma te visualiseren, en/of voeg `print`-opdrachten in op strategische plaatsen om inzicht te krijgen in de werking van je programma.
 
 **Belangrijk:** Schrijf, voor elke functie die we vragen, ook een hoofdprogramma dat deze functie grondig uittest.
 
