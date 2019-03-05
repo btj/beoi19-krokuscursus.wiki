@@ -2,7 +2,7 @@
 
 Een *enkel gelinkte lijst* laat toe in constante tijd een element vooraan de lijst toe te voegen, én in constante tijd een element vooraan de lijst te verwijderen. Het is dus vanuit dit oogpunt een ideale structuur om een *stapel* te implementeren:
 
-```
+```Python
 class LinkedListNode:
     def __init__(self, value, next):
         self.value = value
