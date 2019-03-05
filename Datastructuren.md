@@ -73,7 +73,8 @@ assert q.dequeue() == 60
 
 **Oefening.** Implementeer deze datastructuur in C++.
 
-De oplossing is hieronder gegeven; er zitten echter twee foutjes in.
+De oplossing is hieronder gegeven; er zitten echter twee foutjes in. Vind ze!
+
 ```c++
 #include <assert.h>
 
@@ -126,5 +127,77 @@ int main()
 
 # Dubbel gelinkte lijst
 
-In een *dubbel gelinkte lijst* heeft elke *knoop* (Eng.: *node*) een verwijzing naar de volgende *én* de vorige knoop. Dat laat toe
+In een *dubbel gelinkte lijst* heeft elke *knoop* (Eng.: *node*) een verwijzing naar de volgende *én* de vorige knoop. Dat laat toe efficiënt een gegeven knoop te verwijderen.
 
+**Oefening.** Ziehier een implementatie in Python. Er zitten wel twee foutjes in. Vind ze!
+
+```python
+class DLLNode:
+    def __init__(self, prev, value, next):
+        self.prev = prev
+        self.value = value
+        self.next = next
+
+    def getAfterAt(self, index):
+        node = self.next
+        for i in range(index):
+            node = node.next
+        return node
+
+    def remove(self):
+        self.prev.next = self.prev
+        self.next.prev = self.next
+        self.next = None
+        self.prev = None
+        return self.value
+
+    def insertAfter(self, x):
+        node = DLLNode(self, x, self.next)
+        node.prev.next = node
+        node.next.prev = node
+        return node
+
+    def insertBefore(self, x):
+        return self.prev.insertAfter(x)
+
+class DoublyLinkedList:
+    def __init__(self):
+        self.first = DLLNode(None, None, None)
+        self.first.next = self.first
+        self.first.prev = self.first
+
+    def size(self):
+        n = 0
+        node = self.first.next
+        while node is not self.first:
+            n += 1
+            node = node.next
+        return n
+
+    def getNode(self, index):
+        return self.first.getAfterAt(index)
+
+    def get(self, index):
+        return self.getNode(index).value
+
+    def addFront(self, x):
+        return self.first.insertAfter(x)
+
+    def addBack(self, x):
+        return self.first.insertBefore(x)
+
+    def removeFront(self):
+        return self.first.next.remove()
+
+    def removeBack(self):
+        return self.first.prev.remove()
+
+l = DoublyLinkedList()
+l.addBack(10)
+l.addBack(20)
+l.addBack(30)
+assert l.size() == 3
+assert l.get(2) == 30
+assert l.removeFront() == 10
+assert l.removeBack() == 30
+```
