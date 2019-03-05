@@ -77,6 +77,29 @@ moet afdrukken
 [3, 6, 7, 9]
 ```
 
+Schrijf voor elke functie die we vragen een grondige *testsuite*. Bijvoorbeeld:
+```python
+def testInsert(x, xs0, verwacht):
+    xs = xs0[:]
+    insert(x, xs)
+    print("insert(", x, ", ", xs0, ") => ", xs, ": ", sep="", end="")
+    if xs == verwacht:
+        print("OK")
+    else:
+        print("FOUT")
+
+testInsert(3, [], [3])
+testInsert(3, [1,2,3], [1,2,3,3])
+testInsert(0, [1,2,3], [0,1,2,3])
+testInsert(4, [1,2,3], [1,2,3,4])
+```
+moet afdrukken
+```
+insert(3, []) => [3]: OK
+insert(3, [1, 2, 3]) => [1, 2, 3, 3]: OK
+insert(0, [1, 2, 3]) => [0, 1, 2, 3]: OK
+insert(4, [1, 2, 3]) => [1, 2, 3, 4]: OK
+```
 **Oefening.** Gebruik de functie `insert` om een functie `insertionSorted(ys)` te definiëren die, gegeven een ongesorteerde lijst `ys`, een gesorteerde versie van deze lijst teruggeeft als resultaatwaarde.
 
 **Oefening.** Gebruik de functie `insertionSorted` om een functie `insertionSort(zs)` te definiëren die, gegeven een ongesorteerde lijst `zs`, deze lijst sorteert, en niets teruggeeft als resultaatwaarde.
