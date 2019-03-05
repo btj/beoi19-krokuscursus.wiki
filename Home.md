@@ -7,3 +7,4 @@
     - [[Sorteren]] in Python
     - [[Aan de slag met Cplusplus]]
     - [[Sorteren in Cplusplus]]
+3. Datastructuren: hashtabellen, binaire zoekbomen
