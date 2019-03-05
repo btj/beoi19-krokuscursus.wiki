@@ -97,7 +97,7 @@ moet afdrukken
 
 ## Quicksort
 
-**Oefening.** Schrijf een functie `splitsOp(x, xs)` die, gegeven een getal `x` en een lijst `xs`, een tuple `(ys, zs)` met twee lijsten teruggeeft waarbij `ys` de elementen van `xs` zijn die kleiner zijn dan `x`, en `zs` de elementen van `xs` zijn die groter zijn dan `xs`.
+**Oefening.** Schrijf een functie `splitsOp(x, xs)` die, gegeven een getal `x` en een lijst `xs`, een tuple `(ys, zs)` met twee lijsten teruggeeft waarbij `ys` de elementen van `xs` zijn die kleiner zijn dan `x`, en `zs` de elementen van `xs` zijn die niet kleiner zijn dan `x`.
 
 **Oefening.** Schrijf met behulp van de functie `splitsOp` een functie `quicksort(xs)` die de gesorteerde versie van een gegeven lijst teruggeeft.
 
