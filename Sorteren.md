@@ -62,7 +62,7 @@ Er zijn verschillende aanpakken of *algoritmes* die je kunt volgen om een lijst 
 
 ## Insertion sort
 
-**Oefening.** Definieer een functie `insert(x, xs)` die een gegeven getal `x` invoegt in een gesorteerde lijst `xs`, zodanig dat de lijst gesorteerd blijft.
+**Oefening.** Definieer een functie `insert(x, xs)` die een gegeven getal `x` invoegt in een gesorteerde lijst `xs`, zodanig dat de lijst gesorteerd blijft. Gebruik hiervoor de notatie `xs[i:i] = [x]` om het element `x` in te voegen op positie `i`.
 
 **Oefening.** Gebruik de functie `insert` om een functie `insertionSorted(ys)` te definiëren die, gegeven een ongesorteerde lijst `ys`, een gesorteerde versie van deze lijst teruggeeft als resultaatwaarde.
 
