@@ -1,4 +1,10 @@
-Zoekbomen zijn een ideale datastructuur als we een verzameling in gesorteerde volgorde willen opslaan. Het toevoegen, opzoeken, en verwijderen van elementen in een zoekboom vereist een aantal uitvoeringsstappen dat lineair is in de **hoogte** van de boom. Aangezien het aantal elementen in een boom *exponentieel* kan zijn in de hoogte van de boom (bijvoorbeeld: een volle *binaire* boom van hoogte *N* heeft 2^*N* elementen) is dit zeer efficiënt: je hebt slechts ongeveer tweemaal zoveel tijd nodig om een element op te zoeken in een boom van hoogte 10 (in het geval dat het een volle binaire boom is telt zo'n boom 1024 elementen) als in een boom van hoogte 5 (als het een volle binaire boom is: 32 elementen). Vergelijk dit met een lineaire datastructuur (bv. een gelinkte lijst): daar heb je voor een opzoeking in een lijst van 1024 elementen in het slechtste geval 32 keer zoveel tijd nodig als in een lijst van 32 elementen.
+Zoekbomen zijn een ideale datastructuur als we een verzameling in gesorteerde volgorde willen opslaan. Een zoekboom bestaat uit een aantal *knopen*. Elke boom heeft één *wortelknoop*, en elke knoop heeft nul of meer *kindknopen*. Een *bladknoop* is een knoop zonder kindknopen. Een *pad* van een boom is een lijst van knopen, beginnend bij de wortelknoop, waarbij elke volgende knoop in de lijst een kindknoop is van haar voorganger. De *diepte* van een boom is de lengte van het langste pad van de wortelknoop naar een bladknoop.
+
+Het toevoegen, opzoeken, en verwijderen van elementen in een zoekboom vereist een aantal uitvoeringsstappen dat lineair is in de **hoogte** van de boom. Aangezien het aantal elementen in een boom *exponentieel* kan zijn in de hoogte van de boom (bijvoorbeeld: een volle *binaire* boom van hoogte *N* heeft 2^*N* elementen) is dit zeer efficiënt: je hebt slechts ongeveer tweemaal zoveel tijd nodig om een element op te zoeken in een boom van hoogte 10 (in het geval dat het een volle binaire boom is telt zo'n boom 1024 elementen) als in een boom van hoogte 5 (als het een volle binaire boom is: 32 elementen). Vergelijk dit met een lineaire datastructuur (bv. een gelinkte lijst): daar heb je voor een opzoeking in een lijst van 1024 elementen in het slechtste geval 32 keer zoveel tijd nodig als in een lijst van 32 elementen.
+
+Een zoekboom-algoritme is *gebalanceerd* als er een constante *C* bestaat zodanig dat de hoogte van de boom nooit groter wordt dan *C* keer de logaritme van het aantal elementen. Met andere woorden, als er een constante *C'* bestaat zodanig dat het aantal elementen van de boom nooit kleiner wordt dan *C'* * 2^*H*, waarbij *H* de hoogte is van de boom.
+
+Er bestaan spijtig genoeg (voor zover ik weet) geen heel eenvoudige gebalanceerde zoekboom-algoritmes. Het vereist nu eenmaal nogal wat complexiteit om te zorgen dat de boom in balans blijft.
 
 Ziehier het voorbeeld van een [2-3-boom](https://en.wikipedia.org/wiki/2%E2%80%933_tree):
 ```python
@@ -300,3 +306,11 @@ print(t.diepte())
 assert not t.remove(25)
 print(t.diepte())
 ```
+Een 2-3-boom is ofwel leeg, ofwel een 2-3-deelboom. Een 2-3-deelboom is:
+- ofwel een bladknoop (*leaf node*) (klasse `LeafNode`),
+- ofwel een 2-knoop (klasse `TwoNode`). Die heeft twee kinderen, die elk 2-3-deelbomen zijn van dezelfde diepte,
+- ofwel een 3-knoop (klasse `ThreeNode`). Die heeft drie kinderen, die elk 2-3-deelbomen zijn van dezelfde diepte.
+
+Elke 2-3-boom van diepte *N* bevat dus minstens 2^N bladknopen. Aangezien elke bladknoop één element bevat (en enkel de bladknopen elementen bevatten) volgt daaruit dat het aantal elementen exponentieel is in de hoogte, en de hoogte (en dus de uitvoeringstijd van de belangrijkste operaties) logaritmisch is in het aantal elementen.
+
+Zie ook [https://pages.cs.wisc.edu/~deppeler/cs400/readings/23Trees/](hier).
