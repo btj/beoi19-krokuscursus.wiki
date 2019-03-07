@@ -1,5 +1,7 @@
 # beOI19-krokuscursus
 
+Geef de andere cursisten toegang tot jouw coolste programma's door ze op GitHub te zetten als *Issue*. Zie de tab **Issues** op deze website. Je zal een GitHub-account moeten aanmaken als je er nog geen hebt.
+
 1. Inleiding tot Python met [CS Circles](https://cscircles.cemc.uwaterloo.ca/nl/)
 
 2. [[Tekeningen maken met Python Turtle]]
