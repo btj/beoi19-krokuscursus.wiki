@@ -36,6 +36,8 @@ De meeste andere operaties op een gelinkte lijst zijn echter lineair.
 
 **Oefening.** Voeg een methode toe die een element verwijdert op een gegeven index.
 
+**Hint.** De laatste drie oefeningen zijn eenvoudiger als je de klasse aanpast zodat er vooraan de knopenketen altijd een *dummy*-knoop zit, waarvan de waarde niet meetelt.
+
 # Wachtrij als enkel gelinkte lijst
 
 Bij een *wachtrij* moet zowel het achteraan toevoegen als het vooraan verwijderen zo performant mogelijk zijn. Onze `LinkedListStack` is hiervoor dus niet erg geschikt. We kunnen een efficiënte implementatie krijgen als we een verwijzing naar de laatste knoop bijhouden. Voor de eenvoud zorgen we dat er altijd een laatste knoop is, door een extra knoop in de lijst te houden, waarvan de waarde niet telt als element van de wachtrij:
