@@ -14,3 +14,5 @@ Geef de andere cursisten toegang tot jouw coolste programma's door ze op GitHub 
 4. Datastructuren: enkel en dubbel gelinkte lijsten, hashtabellen, binaire zoekbomen
     - [[Klassen in Python en Cplusplus]]
     - [[Gelinkte lijsten]]
+    - [[Hashtabellen]]
+    - [[Zoekbomen]]
