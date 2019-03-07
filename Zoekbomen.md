@@ -1,0 +1,302 @@
+Zoekbomen zijn een ideale datastructuur als we een verzameling in gesorteerde volgorde willen opslaan. Het toevoegen, opzoeken, en verwijderen van elementen in een zoekboom vereist een aantal uitvoeringsstappen dat lineair is in de **hoogte** van de boom. Aangezien het aantal elementen in een boom *exponentieel* kan zijn in de hoogte van de boom (bijvoorbeeld: een volle *binaire* boom van hoogte *N* heeft 2^*N* elementen) is dit zeer efficiënt: je hebt slechts ongeveer tweemaal zoveel tijd nodig om een element op te zoeken in een boom van hoogte 10 (als het een volle binaire boom is: 1024 elementen) als in een boom van hoogte 5 (als het een volle binaire boom is: 32 elementen). Vergelijk dit met een lineaire datastructuur (bv. een gelinkte lijst): daar heb je voor een opzoeking in een lijst van 1024 elementen in het slechtste geval 32 keer zoveel tijd nodig als in een lijst van 32 elementen.
+
+Ziehier het voorbeeld van een [2-3-boom](https://en.wikipedia.org/wiki/2%E2%80%933_tree):
+```python
+class AddResult_1Node:
+    def __init__(self, node):
+        self.node = node
+
+class AddResult_2Nodes:
+    def __init__(self, left, maxLeft, right):
+        self.left = left
+        self.maxLeft = maxLeft
+        self.right = right
+
+class RemoveResult_1Node:
+    def __init__(self, node):
+        self.node = node
+
+class RemoveResult_EmptySubtree:
+    def __init__(self):
+        pass
+
+class RemoveResult_UnderfullSubtree:
+    def __init__(self, subsubtree):
+        self.subsubtree = subsubtree
+
+class LeafNode:
+    def __init__(self, value):
+        self.value = value
+    def diepte(self):
+        return 0
+    def contains(self, x):
+        return x == self.value
+    def add(self, x):
+        if x == self.value:
+            return False
+        elif x < self.value:
+            return AddResult_2Nodes(LeafNode(x), x, self)
+        else:
+            return AddResult_2Nodes(self, self.value, LeafNode(x))
+    def remove(self, x):
+        if x == self.value:
+            return RemoveResult_EmptySubtree()
+        else:
+            return False
+
+class TwoNode:
+    def __init__(self, left, maxLeft, right):
+        self.left = left
+        self.maxLeft = maxLeft
+        self.right = right
+    def diepte(self):
+        childDiepte = self.left.diepte()
+        assert childDiepte == self.right.diepte()
+        return childDiepte + 1
+    def contains(self, x):
+        if x <= self.maxLeft:
+            return self.left.contains(x)
+        else:
+            return self.right.contains(x)
+    def add(self, x):
+        if x <= self.maxLeft:
+            result = self.left.add(x)
+            if isinstance(result, AddResult_1Node):
+                self.left = result.node
+                return True
+            elif isinstance(result, AddResult_2Nodes):
+                return AddResult_1Node(ThreeNode(result.left, result.maxLeft, result.right, self.maxLeft, self.right))
+            else:
+                return result
+        else:
+            result = self.right.add(x)
+            if isinstance(result, AddResult_1Node):
+                self.right = result.node
+                return True
+            elif isinstance(result, AddResult_2Nodes):
+                return AddResult_1Node(ThreeNode(self.left, self.maxLeft, result.left, result.maxLeft, result.right))
+            else:
+                return result
+    def remove(self, x):
+        if x <= self.maxLeft:
+            result = self.left.remove(x)
+            if isinstance(result, RemoveResult_EmptySubtree):
+                return RemoveResult_UnderfullSubtree(self.right)
+            elif isinstance(result, RemoveResult_UnderfullSubtree):
+                if isinstance(self.right, TwoNode):
+                    return RemoveResult_UnderfullSubtree(ThreeNode(result.subsubtree, self.maxLeft, self.right.left, self.maxLeft, self.right.right))
+                else:
+                    self.left = TwoNode(result.subsubtree, self.maxLeft, self.right.left)
+                    self.maxLeft = self.right.maxLeft
+                    self.right = TwoNode(self.right.middle, self.right.maxMiddle, self.right.right)
+                    return True
+            elif isintance(result, RemoveResult_1Node):
+                self.left = result.node
+                return True
+            else:
+                return result
+        else:
+            result = self.right.remove(x)
+            if isinstance(result, RemoveResult_EmptySubtree):
+                return RemoveResult_UnderfullSubtree(self.left)
+            elif isinstance(result, RemoveResult_UnderfullSubtree):
+                if isinstance(self.left, TwoNode):
+                    return RemoveResult_UnderfullSubtree(ThreeNode(self.left.left, self.left.maxLeft, self.left.right, self.maxLeft, result.subsubtree))
+                else:
+                    self.right = TwoNode(self.left.right, self.maxLeft, result.subsubtree)
+                    self.maxLeft = self.left.maxMiddle
+                    self.left = TwoNode(self.left.left, self.left.maxLeft, self.left.middle)
+                    return True
+            elif isinstance(result, RemoveResult_1Node):
+                self.right = result.node
+                return True
+            else:
+                return result
+
+class ThreeNode:
+    def __init__(self, left, maxLeft, middle, maxMiddle, right):
+        self.left = left
+        self.maxLeft = maxLeft
+        self.middle = middle
+        self.maxMiddle = maxMiddle
+        self.right = right
+    def diepte(self):
+        childDiepte = self.left.diepte()
+        assert childDiepte == self.middle.diepte()
+        assert childDiepte == self.right.diepte()
+        return childDiepte + 1
+    def contains(self, x):
+        if x <= self.maxLeft:
+            return self.left.contains(x)
+        elif x <= self.maxMiddle:
+            return self.middle.contains(x)
+        else:
+            return self.right.contains(x)
+    def add(self, x):
+        if x <= self.maxLeft:
+            result = self.left.add(x)
+            if isinstance(result, AddResult_1Node):
+                self.left = result.node
+                return True
+            elif isinstance(result, AddResult_2Nodes):
+                return AddResult_2Nodes(TwoNode(result.left, result.maxLeft, result.right), self.maxLeft, TwoNode(self.middle, self.maxMiddle, self.right))
+            else:
+                return result
+        elif x <= self.maxMiddle:
+            result = self.middle.add(x)
+            if isinstance(result, AddResult_1Node):
+                self.middle = result.node
+                return True
+            elif isinstance(result, AddResult_2Nodes):
+                return AddResult_2Nodes(TwoNode(self.left, self.maxLeft, result.left), result.maxLeft, TwoNode(result.right, self.maxMiddle, self.right))
+            else:
+                return result
+        else:
+            result = self.right.add(x)
+            if isinstance(result, AddResult_1Node):
+                self.right = result.node
+                return True
+            elif isinstance(result, AddResult_2Nodes):
+                return AddResult_2Nodes(TwoNode(self.left, self.maxLeft, self.middle), self.maxMiddle, TwoNode(result.left, result.maxLeft, result.right))
+            else:
+                return result
+    def remove(self, x):
+        if x <= self.maxLeft:
+            result = self.left.remove(x)
+            if isinstance(result, RemoveResult_EmptySubtree):
+                return RemoveResult_1Node(TwoNode(self.middle, self.middleMax, self.right))
+            elif isinstance(result, RemoveResult_UnderfullSubtree):
+                if isinstance(self.middle, TwoNode):
+                    return RemoveResult_1Node(TwoNode(ThreeNode(result.subsubtree, self.maxLeft, self.middle.left, self.middle.maxLeft, self.middle.right), self.maxMiddle, self.right))
+                else:
+                    self.left = TwoNode(result.subsubtree, self.maxLeft, self.middle.left)
+                    self.maxLeft = self.middle.leftMax
+                    self.middle = TwoNode(self.middle.middle, self.maxMiddle, self.middle.right)
+                    return True
+            elif isinstance(result, RemoveResult_1Node):
+                self.left = result.node
+            else:
+                return result
+        elif x <= self.maxMiddle:
+            result = self.middle.remove(x)
+            if isinstance(result, RemoveResult_EmptySubtree):
+                return RemoveResult_1Node(TwoNode(self.left, self.maxLeft, self.right))
+            elif isinstance(result, RemoveResult_UnderfullSubtree):
+                if isinstance(self.right, TwoNode):
+                    return RemoveResult_1Node(TwoNode(self.left, self.maxLeft, ThreeNode(result.subsubtree, self.maxMiddle, self.right.left, self.right.maxLeft, self.right.right)))
+                else:
+                    self.middle = TwoNode(result.subsubtree, self.maxMiddle, self.right.left)
+                    self.maxMiddle = self.right.maxLeft
+                    self.right = TwoNode(self.right.middle, self.right.maxMiddle, self.right.right)
+                    return True
+            elif isinstance(result, RemoveResult_1Node):
+                self.middle = result.node
+                return True
+            else:
+                return result
+        else:
+            result = self.right.remove(x)
+            if isinstance(result, RemoveResult_EmptySubtree):
+                return RemoveResult_1Node(TwoNode(self.left, self.maxLeft, self.middle))
+            elif isinstance(result, RemoveResult_UnderfullSubtree):
+                if isinstance(self.middle, TwoNode):
+                    return RemoveResult_1Node(TwoNode(self.left, self.maxLeft, ThreeNode(self.middle.left, self.middle.maxLeft, self.middle.right, self.maxMiddle, result.subsubtree)))
+                else:
+                    self.right = TwoNode(self.middle.right, self.maxMiddle, result.subsubtree)
+                    self.maxMiddle = self.middle.maxMiddle
+                    self.middle = TwoNode(self.middle.left, self.middle.maxLeft, self.middle.middle)
+                    return True
+            elif isinstance(result, RemoveResult_1Node):
+                self.right = result.node
+                return True
+            else:
+                return result
+
+class TwoThreeTree:
+    def __init__(self):
+        self.root = None
+    def diepte(self):
+        if self.root == None:
+            return 0
+        else:
+            return self.root.diepte() + 1
+    def contains(self, x):
+        return self.root != None and self.root.contains(x)
+    def add(self, x):
+        if self.root == None:
+            self.root = LeafNode(x)
+            return True
+        else:
+            result = self.root.add(x)
+            if isinstance(result, AddResult_1Node):
+                self.root = result.node
+                return True
+            elif isinstance(result, AddResult_2Nodes):
+                self.root = TwoNode(result.left, result.maxLeft, result.right)
+                return True
+            else:
+                return result
+    def remove(self, x):
+        if self.root == None:
+            return False
+        else:
+            result = self.root.remove(x)
+            if isinstance(result, RemoveResult_1Node):
+                self.root = result.node
+                return True
+            elif isinstance(result, RemoveResult_EmptySubtree):
+                self.root = None
+                return True
+            elif isinstance(result, RemoveResult_UnderfullSubtree):
+                self.root = result.subsubtree
+                return True
+            else:
+                return result
+
+t = TwoThreeTree()
+print(t.diepte())
+assert t.add(10)
+print(t.diepte())
+assert t.add(20)
+print(t.diepte())
+assert t.add(15)
+print(t.diepte())
+assert not t.add(20)
+print(t.diepte())
+assert t.add(5)
+print(t.diepte())
+assert t.add(25)
+print(t.diepte())
+assert not t.add(10)
+print(t.diepte())
+assert t.contains(5)
+print(t.diepte())
+assert t.contains(10)
+print(t.diepte())
+assert not t.contains(30)
+print(t.diepte())
+assert not t.contains(17)
+print(t.diepte())
+assert t.contains(15)
+print(t.diepte())
+assert t.contains(20)
+print(t.diepte())
+assert t.contains(25)
+print(t.diepte())
+assert t.remove(5)
+print(t.diepte())
+assert t.remove(15)
+print(t.diepte())
+assert t.remove(25)
+print(t.diepte())
+assert t.remove(10)
+print(t.diepte())
+assert not t.remove(5)
+print(t.diepte())
+assert t.remove(20)
+print(t.diepte())
+assert not t.remove(20)
+print(t.diepte())
+assert not t.remove(25)
+print(t.diepte())
+```
