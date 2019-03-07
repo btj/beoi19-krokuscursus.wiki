@@ -1,5 +1,71 @@
 # Definieer je eigen Python-types: klassen
 
+# Datums
+
+## Attributen, constructor
+
+Python heeft een aantal ingebouwde types: `int`, `float`, `str`, `list`, `tuple`, enz. Stel nu echter dat een school wilt dat we een programma schrijven om de lijst van de leerlingen van de school bij te houden. Van elke leerling willen we de voornaam, de familienaam, en de geboortedatum bijhouden. Stel nu ook dat Python geen ingebouwd type van datums heeft. (Python heeft dat wel, maar dat gaan we voor deze oefening even negeren.) We kunnen een datum opslaan als bv. een tuple `(dag, maand, jaar)`, maar dan moeten we ons voortdurend herinneren wat de betekenis is van elke component van de tuple. (Als ons programma ook gebruikt wordt in Japan gaat men waarschijnlijk denken dat `(a, b, c)` betekent: jaar `a`, maand `b`, dag `c`, en in Amerika gaat men het nog anders interpreteren.) Het is veiliger als we een *naam* kunnen geven aan elke component (elk *attribuut*) van onze nieuwe soort waarde (nl. datums). Python maakt dit mogelijk met *klassen*:
+
+```python
+class Datum:
+    def __init__(self, dag, maand, jaar):
+        self.dag = dag
+        self.maand = maand
+        self.jaar = jaar
+
+sintDatum = Datum(6, 12, 1000)
+print(type(sintDatum))
+print("De Sint is geboren op ", sintDatum.dag, "/", sintDatum.maand, "/", sintDatum.jaar, ".", sep="")
+```
+
+Een klassedefinitie definieert in haar *lichaam* een aantal functies; die functies noemen we de *methoden* van de klasse. De enige methode in de bovenstaande definitie van klasse `Datum` is `__init__`. Dat is een speciale methode die we de *constructor* noemen; die wordt automatisch opgeroepen door Python wanneer we een nieuwe *instantie* van de klasse maken, m.a.w. een nieuw object van de klasse `Datum`. We doen dit in het voorbeeld met de uitdrukking `Datum(6, 12, 1000)`. De argumenten van deze *instantiatie-uitdrukking* worden gebruikt als de argumenten voor de constructor.
+
+De constructor in het bovenstaande voorbeeld initialiseert de *attributen* van het nieuwe object. Het nieuwe object zelf wordt aan de constructor meegegeven via de parameter `self`. Onderaan in het voorbeeld drukken we het type van het datum-object af (merk op dat we Python uitgebreid hebben met ons eigen type!) en lezen we de attributen van het aangemaakte `Datum`-object uit met de notatie `object.attribuut`.
+
+## Methodes
+
+In het voorbeeld hierboven drukken we de geboortedatum van de Sint af met slash-notatie. Dit zullen we waarschijnlijk dikwijls willen doen. Daarom is het beter deze functionaliteit af te splitsen in een aparte functie:
+
+```python
+def datumAlsString(datum):
+    return str(datum.dag) + "/" + str(datum.maand) + "/" + str(datum.jaar)
+
+sintDatum = Datum(6, 12, 1000)
+print("De Sint is geboren op ", datumAlsString(sintDatum), ".", sep="")
+```
+
+Dit is al veel beter. Het is echter nog logischer als we van deze functie een *methode* van klasse `Datum` maken:
+
+```python
+class Datum:
+    def __init__(self, dag, maand, jaar):
+        self.dag = dag
+        self.maand = maand
+        self.jaar = jaar
+    def alsString(self):
+        return str(self.dag) + "/" + str(self.maand) + "/" + str(self.jaar)
+
+sintDatum = Datum(6, 12, 1000)
+print("De Sint is geboren op ", sintDatum.alsString(), ".", sep="")
+```
+
+We kunnen hier zelfs nog beter doen door de methode de speciale naam `__str__` te geven; dan zal Python deze methode automatisch oproepen telkens wanneer we een datum proberen te gebruiken als een string:
+
+```python
+class Datum:
+    def __init__(self, dag, maand, jaar):
+        self.dag = dag
+        self.maand = maand
+        self.jaar = jaar
+    def __str__(self):
+        return str(self.dag) + "/" + str(self.maand) + "/" + str(self.jaar)
+
+sintDatum = Datum(6, 12, 1000)
+print("De Sint is geboren op ", sintDatum, ".", sep="")
+```
+
+# ArrayList
+
 Het voorbeeld hieronder definieert de klasse `ArrayList`, met een constructor `__init__` en drie methodes: de *inspectoren* `size`, `get`, en `contains`, en de *mutator* `add`.
 
 ```python
