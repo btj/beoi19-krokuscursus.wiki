@@ -135,3 +135,11 @@ done()
 **Oefening.** Lees een getal *N* in van de invoer, en teken een vierkant-fractaal van diepte *N*. Een vierkant-fractaal van diepte 0 is gewoon een vierkant. Een vierkant-fractaal van diepte *M*+1 is een vierkant, met daarin in elke hoek een vierkant-fractaal van diepte *M*. In de vorige oefening tekende je een vierkant-fractaal van diepte 1.
 
 **Oefening.** Lees een getal *N* in van de invoer, en teken een boom van hoogte 200 en diepte *N* op positie (0, 0). Een boom van hoogte *H* en diepte 0 op positiei (*x*, *y*) is een cirkel met straal *H*/10 en centrum (*x*, *y*), gevuld met groen. (Gebruik `circle(straal)`.) Een boom van hoogte *H* en diepte *M*+1 op positie (*x*, *y*) heeft een linkerkind op positie (*x* - *H*/4, *y* + *H*/2) en een rechterkind op positie (*x* + *H*/4, *y* + *H*/2). Teken voor elk kind een tak van de positie van de boom naar de positie van het kind, in het bruin (`brown`), en een boom van hoogte *H*/2 en diepte *M* op de positie van het kind.
+
+**Oefening.** Teken een spiraal.
+
+**Oefening.** Lees een getal *N* in, en teken een [Koch-kromme](https://nl.wikipedia.org/wiki/Koch-kromme) van diepte *N* vertrekkend op (-200, 0) in richting 0 met grootte 400. Een Koch-kromme van diepte 0 vertrekkend op (*x*, *y*) in richting *R* met grootte *G* is gewoon een rechte lijn vertrekkend op (*x*, *y*) in richting *R* (gebruik `setheading(hoek)`) met lengte *G*. Een Koch-kromme van diepte *M*+1 vertrekkend op (*x*, *y*) in richting *R* met grootte *G* bestaat uit vier Koch-krommen van diepte *M* en grootte *G*/3, achtereenvolgens te tekenen:
+1. De eerste vertrekt van (*x*, *y*) en gaat in richting *R*
+2. De tweede vertrekt waar de eerste aankomt, en gaat in richting *R*+60
+3. De derde vertrekt waar de tweede aankomt, en gaat in richting *R*-60 (en maakt dus een hoek van -120 graden ten opzichte van de tweede)
+4. De vierde vertrekt waar de derde aankomt, en gaat in richting *R* (en maakt dus een hoek van +60 graden ten opzichte van de derde)
