@@ -143,3 +143,5 @@ done()
 2. De tweede vertrekt waar de eerste aankomt, en gaat in richting *R*+60
 3. De derde vertrekt waar de tweede aankomt, en gaat in richting *R*-60 (en maakt dus een hoek van -120 graden ten opzichte van de tweede)
 4. De vierde vertrekt waar de derde aankomt, en gaat in richting *R* (en maakt dus een hoek van +60 graden ten opzichte van de derde)
+
+**Oefening.** Lees een getal *N* in, en teken een Koch-sneeuwvlok van diepte *N*. Dat is een gelijkzijdige driehoek waarvan elke zijde een Koch-kromme is van diepte *N*.
