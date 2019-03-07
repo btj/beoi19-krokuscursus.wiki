@@ -64,6 +64,10 @@ sintDatum = Datum(6, 12, 1000)
 print("De Sint is geboren op ", sintDatum, ".", sep="")
 ```
 
+**Oefening.** Voeg een methode `datumAlsString_JapanseNotatie` toe, die de notatie `JJJJ-MM-DD` gebruikt.
+
+**Oefening.** Definieer een klasse `Leerling` die de voornaam, de familienaam, en de geboortedatum bijhoudt. Conversie naar een string moet van de vorm `Jan Janssens (geboren 1 januari 2005)` zijn.
+
 # ArrayList
 
 Het voorbeeld hieronder definieert de klasse `ArrayList`, met een constructor `__init__` en drie methodes: de *inspectoren* `size`, `get`, en `contains`, en de *mutator* `add`.
