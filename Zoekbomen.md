@@ -8,24 +8,29 @@ Er bestaan spijtig genoeg (voor zover ik weet) geen heel eenvoudige gebalanceerd
 
 Ziehier het voorbeeld van een [2-3-boom](https://en.wikipedia.org/wiki/2%E2%80%933_tree):
 ```python
+# Het toevoegen van een element aan een deelboom zorgde voor een verandering van de klasse van de deelboom (nl. TwoNode naar ThreeNode)
 class AddResult_1Node:
     def __init__(self, node):
         self.node = node
 
+# Het toevoegen van een element aan een deelboom zorgde ervoor dat de deelboom opgesplitst moest worden in twee deelbomen
 class AddResult_2Nodes:
     def __init__(self, left, maxLeft, right):
         self.left = left
         self.maxLeft = maxLeft
         self.right = right
 
+# Het verwijderen van een element uit een deelboom zorgde voor een verandering van de klasse van de deelboom (nl. ThreeNode naar TwoNode)
 class RemoveResult_1Node:
     def __init__(self, node):
         self.node = node
 
+# Het verwijderen van een element uit een deelboom zorgde ervoor dat de deelboom leeg werd
 class RemoveResult_EmptySubtree:
     def __init__(self):
         pass
 
+# Het verwijderen van een element uit een deelboom zorgde ervoor dat de deelboom nog slechts één kind had
 class RemoveResult_UnderfullSubtree:
     def __init__(self, subsubtree):
         self.subsubtree = subsubtree
