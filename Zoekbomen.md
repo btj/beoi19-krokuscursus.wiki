@@ -319,3 +319,15 @@ Een 2-3-boom is ofwel leeg, ofwel een 2-3-deelboom. Een 2-3-deelboom is:
 Elke 2-3-boom van diepte *N* bevat dus minstens 2^N bladknopen. Aangezien elke bladknoop één element bevat (en enkel de bladknopen elementen bevatten) volgt daaruit dat het aantal elementen exponentieel is in de hoogte, en de hoogte (en dus de uitvoeringstijd van de belangrijkste operaties) logaritmisch is in het aantal elementen.
 
 Zie ook [https://pages.cs.wisc.edu/~deppeler/cs400/readings/23Trees/](hier).
+
+**Oefening.** Voeg een methode `size()` toe aan klasse `TwoThreeTree`, die het aantal elementen (= het aantal `LeafNode`s) in de boom teruggeeft.
+
+**Hint.** Voeg ook een methode `size()` toe aan de klassen `LeafNode`, `TwoNode`, en `ThreeNode`. Bereken de grootte van een knoop aan de hand van de groottes van haar kinderen.
+
+**Oefening.** Voeg methodes `getFirst()` en `getLast()` toe aan klasse `TwoThreeTree`, die het kleinste, resp. het grootste element van de verzameling teruggeven.
+
+**Oefening.** Voeg een methode `asList()` toe, die een lijst teruggeeft met de elementen van de boom, van klein naar groot.
+
+**Hint.** Een eenvoudige aanpak hiervoor is dat je deze methode ook toevoegt aan de klassen `LeafNode`, `TwoNode`, en `ThreeNode`, en dat je de lijst van de elementen van een knoop berekent als de concatenatie van de lijsten van de elementen van de kinderen. Dit zorgt er echter voor dat de elementen *H* keer gekopieerd moeten worden van de ene lijst naar de andere (concatenatie van twee lijsten betekent immers: het aanmaken van een derde lijst en het kopiëren van de elementen van de eerste twee lijsten naar de derde lijst), waarbij *H* de hoogte is van de boom, en resulteert dus in een aantal uitvoeringsstappen dat proportioneel is aan N * H, waarbij N het aantal elementen is. Een efficiëntere aanpak is dat je een methode `addElementsTo(xs)` toevoegt aan de klassen `LeafNode`, `TwoNode`, en `ThreeNode`, die de elementen van de deelboom toevoegt (met `append`) aan de gegeven lijst `xs`.
+
+**Oefening.** De klasse `TwoThreeTree` houdt een verzameling van elementen bij. Definieer een klasse `TwoThreeTreeMap` die een verzameling van associaties bijhoudt van sleutels met doelwaarden, gesorteerd op de sleutel. De methodes `put(sleutel, doelwaarde)`, `contains(sleutel)`, en `get(sleutel)` moeten draaien in een aantal uitvoeringsstappen dat lineair is in de hoogte van de boom (en dus logaritmisch in het aantal associaties).
